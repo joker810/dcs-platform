@@ -1,0 +1,108 @@
+{
+  "name": "hmi.application.server",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "generators": {},
+  "sourceRoot": "apps/hmi.application.server/src",
+  "prefix": "app",
+  "targets": {
+    "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "dependsOn": ["^build"],
+      "outputs": ["{workspaceRoot}/dist/hmi.application.server"],
+      "options": {
+        "cacheExternalArtifacts": true,
+        "tsConfig": "apps/hmi.application.server/tsconfig.federation.json"
+      },
+      "configurations": {
+        "production": {
+          "target": "hmi.application.server:esbuild:production"
+        },
+        "development": {
+          "target": "hmi.application.server:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "hmi.application.server:serve-original:development",
+        "tsConfig": "apps/hmi.application.server/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test"
+    },
+    "esbuild": {
+      "executor": "@angular/build:application",
+      "options": {
+        "browser": "apps/hmi.application.server/src/main.ts",
+        "tsConfig": "apps/hmi.application.server/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/hmi.application.server/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/hmi.application.server/src/assets",
+            "output": "assets"
+          }
+        ],
+        "styles": ["apps/hmi.application.server/src/styles.css"],
+        "polyfills": ["es-module-shims"],
+        "outputPath": "dist/hmi.application.server"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kB",
+              "maximumError": "1MB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kB",
+              "maximumError": "8kB"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": ["{options.outputPath}"]
+    },
+    "serve-original": {
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "hmi.application.server:esbuild:production"
+        },
+        "development": {
+          "buildTarget": "hmi.application.server:esbuild:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4200
+      },
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      }
+    }
+  }
+}

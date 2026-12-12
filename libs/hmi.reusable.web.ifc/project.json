@@ -1,0 +1,25 @@
+{
+  "name": "hmi.reusable.web.ifc",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "libs/hmi.reusable.web.ifc/src",
+  "prefix": "lib",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:package",
+      "outputs": ["{workspaceRoot}/dist/{projectName}"],
+      "options": {
+        "project": "libs/hmi.reusable.web.ifc/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/hmi.reusable.web.ifc/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/hmi.reusable.web.ifc/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production"
+    }
+  }
+}

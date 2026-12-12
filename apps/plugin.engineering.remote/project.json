@@ -1,0 +1,98 @@
+{
+  "name": "plugin.engineering.remote",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "generators": {},
+  "sourceRoot": "apps/plugin.engineering.remote/src",
+  "prefix": "app",
+  "targets": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["{workspaceRoot}/dist/plugin.engineering.remote"],
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "cacheExternalArtifacts": true,
+        "tsConfig": "apps/plugin.engineering.remote/tsconfig.federation.json"
+      },
+      "configurations": {
+        "production": {
+          "target": "plugin.engineering.remote:esbuild:production"
+        },
+        "development": {
+          "target": "plugin.engineering.remote:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "plugin.engineering.remote:serve-original:development",
+        "tsConfig": "apps/plugin.engineering.remote/tsconfig.federation.json",
+        "rebuildDelay": 500,
+        "cacheExternalArtifacts": true,
+        "dev": true,
+        "devServer": true,
+        "port": 0
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test"
+    },
+    "esbuild": {
+      "executor": "@angular/build:application",
+      "options": {
+        "browser": "apps/plugin.engineering.remote/src/main.ts",
+        "tsConfig": "apps/plugin.engineering.remote/tsconfig.app.json",
+        "assets": [
+        ],
+        "polyfills": ["es-module-shims"],
+        "outputPath": "dist/plugin.engineering.remote"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kB",
+              "maximumError": "1MB"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kB",
+              "maximumError": "8kB"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": ["{options.outputPath}"]
+    },
+    "serve-original": {
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "plugin.engineering.remote:esbuild:production"
+        },
+        "development": {
+          "buildTarget": "plugin.engineering.remote:esbuild:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4300
+      },
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      }
+    }
+  }
+}

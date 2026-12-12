@@ -1,0 +1,24 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc/libs/hmi.reusable.web.imp",
+    "tsBuildInfoFile": "../../dist/out-tsc/libs/hmi.reusable.web.imp/tsconfig.lib.tsbuildinfo",
+    "rootDir": "src",
+    "declaration": true,
+    "composite": true,
+    "declarationMap": true,
+    "types": [],
+    "paths": {
+      "@hmi/reusable-web-ifc": [
+        "../../dist/hmi.reusable.web.ifc/types/hmi.reusable.web.ifc.d.ts"
+      ]
+    }
+  },
+  "references": [
+    {
+      "path": "../hmi.reusable.web.ifc/tsconfig.lib.json"
+    }
+  ],
+  "include": ["src/**/*.ts"],
+  "exclude": ["**/*.spec.ts"]
+}

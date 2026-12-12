@@ -47,3 +47,9 @@ Thumbs.db
 #lock files
 package-lock.json
 pnpm-lock.json
+
+# Nx workspace files
+.nx
+.nx/cache
+.nx/workspace-data
+

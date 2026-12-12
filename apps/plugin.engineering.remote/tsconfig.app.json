@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc/apps/plugin.engineering.remote",
+    "rootDir": "../..",
+    "types": []
+  },
+  "references": [
+    { "path": "../../libs/hmi.reusable.web.ifc/tsconfig.lib.json" },
+    { "path": "../../libs/hmi.reusable.web.imp/tsconfig.lib.json" },
+    { "path": "../../libs/hmi.plugin.engineering/tsconfig.lib.json" }
+  ],
+  "include": ["src/**/*.ts"],
+  "exclude": ["**/*.spec.ts"]
+}

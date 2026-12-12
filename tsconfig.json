@@ -1,60 +1,24 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options.: https://angular.dev/reference/configs/angular-compiler-options. */
 {
-  "compileOnSave": false,
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "noImplicitOverride": true,
     "paths": {
-      "hmi.plugin.engineering": ["./dist/hmi.plugin.engineering"],
-      "hmi.reusable.web.imp": ["./dist/hmi.reusable.web.imp"],
-      "hmi.reusable.web.ifc": ["./dist/hmi.reusable.web.ifc"]
-    },
-    "noPropertyAccessFromIndexSignature": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "skipLibCheck": true,
-    "isolatedModules": true,
-    "experimentalDecorators": true,
-    "importHelpers": true,
-    "target": "ES2022",
-    "module": "preserve"
-  },
-  "angularCompilerOptions": {
-    "enableI18nLegacyMessageIdFormat": false,
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true
+      "@hmi/plugin-engineering": [
+        "./libs/hmi.plugin.engineering/src/public-api.ts"
+      ],
+      "@hmi/reusable-web-imp": [
+        "./libs/hmi.reusable.web.imp/src/public-api.ts"
+      ],
+      "@hmi/reusable-web-ifc": [
+        "./libs/hmi.reusable.web.ifc/src/public-api.ts"
+      ]
+    }
   },
   "files": [],
   "references": [
-    {
-      "path": "./projects/hmi.application.server/tsconfig.app.json"
-    },
-    {
-      "path": "./projects/hmi.application.server/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/hmi.plugin.engineering/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/hmi.plugin.engineering/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/hmi.reusable.web.imp/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/hmi.reusable.web.imp/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/hmi.reusable.web.ifc/tsconfig.lib.json"
-    },
-    {
-      "path": "./projects/hmi.reusable.web.ifc/tsconfig.spec.json"
-    },
-    {
-      "path": "./projects/plugin.engineering.remote/tsconfig.app.json"
-    },
-    {
-      "path": "./projects/plugin.engineering.remote/tsconfig.spec.json"
-    }
+    { "path": "./apps/hmi.application.server" },
+    { "path": "./apps/plugin.engineering.remote" },
+    { "path": "./libs/hmi.plugin.engineering" },
+    { "path": "./libs/hmi.reusable.web.ifc" },
+    { "path": "./libs/hmi.reusable.web.imp" }
   ]
 }

@@ -1,0 +1,33 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "noImplicitOverride": true,
+    "paths": {
+      "@hmi/plugin-engineering": [
+        "./libs/hmi.plugin.engineering/src/public-api.ts"
+      ],
+      "@hmi/reusable-web-imp": [
+        "./libs/hmi.reusable.web.imp/src/public-api.ts"
+      ],
+      "@hmi/reusable-web-ifc": [
+        "./libs/hmi.reusable.web.ifc/src/public-api.ts"
+      ]
+    },
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true
+  },
+  "exclude": ["node_modules", "tmp"]
+}
