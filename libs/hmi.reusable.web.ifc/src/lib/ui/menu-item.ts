@@ -1,9 +1,16 @@
-export interface MenuItem {
-  id: string;
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
 
-  text: string;
+export interface MenuItem
+{
+    id: string;
 
-  route: string;
+    text: string;
 
-  icon?: string;
+    route: string;
+
+    icon?: string;
 }

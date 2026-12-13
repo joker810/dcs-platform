@@ -1,6 +1,43 @@
+packages:
+  - 'apps/*'
+  - 'libs/*'
+
+catalog:
+  # Angular Core & Runtime
+  "@angular/common": "22.1.4"
+  "@angular/compiler": "22.1.4"
+  "@angular/core": "22.1.4"
+  "@angular/forms": "22.1.4"
+  "@angular/platform-browser": "22.1.4"
+  "@angular/router": "22.1.4"
+  "rxjs": "7.8.2"
+  "tslib": "2.8.1"
+
+  # Native Federation & Logging
+  "@angular-architects/native-federation": "22.1.1"
+  "@softarc/native-federation-orchestrator": "4.6.0"
+  "es-module-shims": "2.8.4"
+  "@logtape/logtape": "2.3.10"
+
+  # Angular Build & Tooling
+  "@angular-devkit/core": "22.1.4"
+  "@angular-devkit/schematics": "22.1.4"
+  "@angular/build": "22.1.6"
+  "@angular/cli": "22.1.6"
+  "@angular/compiler-cli": "22.1.4"
+  "@schematics/angular": "22.1.4"
+  "@swc/helpers": "~0.5.18"
+  "autoprefixer": "^10.4.0"
+  "esbuild": "^0.28.2"
+  "jsdom": "28.1.0"
+  "ng-packagr": "22.1.1"
+  "postcss": "^8.4.5"
+  "vitest": "4.1.10"
+
+
 allowBuilds:
-  '@parcel/watcher': false
+  '@parcel/watcher': true
   esbuild: true
-  lmdb: false
-  msgpackr-extract: false
+  lmdb: true
+  msgpackr-extract: true
   nx: true

@@ -1,22 +1,30 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+import { ComponentFixture, TestBed } from "@angular/core/testing";
 
-import { Sidebar } from './sidebar';
+import { Sidebar } from "./sidebar";
 
-describe('Sidebar', () => {
-  let component: Sidebar;
-  let fixture: ComponentFixture<Sidebar>;
+describe("Sidebar", () =>
+{
+    let component: Sidebar;
+    let fixture: ComponentFixture<Sidebar>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Sidebar],
-    }).compileComponents();
+    beforeEach(async () =>
+    {
+        await TestBed.configureTestingModule({
+            imports: [Sidebar],
+        }).compileComponents();
 
-    fixture = TestBed.createComponent(Sidebar);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
+        fixture = TestBed.createComponent(Sidebar);
+        component = fixture.componentInstance;
+        await fixture.whenStable();
+    });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it("should create", () =>
+    {
+        expect(component).toBeTruthy();
+    });
 });

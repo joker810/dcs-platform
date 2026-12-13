@@ -1,10 +1,16 @@
-export interface ToolbarButton {
-  id: string;
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+export interface ToolbarButton
+{
+    id: string;
 
-  text: string;
+    text: string;
 
-  icon?: string;
+    icon?: string;
 
-  command: string;
+    command: string;
 }
 //execute commands.

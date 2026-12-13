@@ -1,34 +1,39 @@
-import { configureSync, getConsoleSink } from '@logtape/logtape';
-import { getHmiHttpSink } from '@hmi/reusable-web-imp';
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+import { getHmiHttpSink } from "@hmi/reusable-web-imp";
+import { configureSync, getConsoleSink } from "@logtape/logtape";
 
 configureSync({
-  sinks: {
-    console: getConsoleSink(),
+    sinks: {
+        console: getConsoleSink(),
 
-    remote: getHmiHttpSink('http://localhost:3000/logs'),
-  },
+        remote: getHmiHttpSink("http://localhost:3000/logs"),
+    },
 
-  loggers: [
+    loggers: [
     // Meta logger: LogTape's internal diagnostics.
 
-    // Use a separate sink in production; console is fine in dev.
+        // Use a separate sink in production; console is fine in dev.
 
-    {
-      category: ['logtape', 'meta'],
+        {
+            category: ["logtape", "meta"],
 
-      lowestLevel: 'warning', // suppresses the "loggers are configured" banner
+            lowestLevel: "warning", // suppresses the "loggers are configured" banner
 
-      sinks: ['console'],
-    },
+            sinks: ["console"],
+        },
 
-    // Your application logger tree
+        // Your application logger tree
 
-    {
-      category: [],
+        {
+            category: [],
 
-      lowestLevel: 'debug',
+            lowestLevel: "debug",
 
-      sinks: ['console', 'remote'],
-    },
-  ],
+            sinks: ["console", "remote"],
+        },
+    ],
 });

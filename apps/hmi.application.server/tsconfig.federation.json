@@ -1,10 +1,9 @@
 {
   "extends": "./tsconfig.app.json",
-  "files": [
-    "../../libs/hmi.reusable.web.imp/src/public-api.ts",
-    "../../libs/hmi.reusable.web.ifc/src/public-api.ts"
-  ],
   "include": [
     "src/**/*.d.ts"
+  ],
+  "files": [
+    "../plugin.engineering.remote/src/plugin.ts"
   ]
 }

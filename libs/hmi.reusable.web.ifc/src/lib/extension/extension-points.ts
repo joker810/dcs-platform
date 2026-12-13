@@ -1,15 +1,20 @@
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
 export const ExtensionPoints = {
-  SIDEBAR: 'shell.sidebar',
+    SIDEBAR: "shell.sidebar",
 
-  ROUTES: 'shell.routes',
+    ROUTES: "shell.routes",
 
-  TOOLBAR: 'shell.toolbar',
+    TOOLBAR: "shell.toolbar",
 
-  STATUSBAR: 'shell.statusbar',
+    STATUSBAR: "shell.statusbar",
 
-  DASHBOARD: 'shell.dashboard',
+    DASHBOARD: "shell.dashboard",
 
-  SETTINGS: 'shell.settings',
+    SETTINGS: "shell.settings",
 
-  PROPERTY_SHEET: 'shell.property-sheet',
+    PROPERTY_SHEET: "shell.property-sheet",
 } as const;

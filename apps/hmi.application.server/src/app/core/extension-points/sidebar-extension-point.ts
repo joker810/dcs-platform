@@ -1,7 +1,12 @@
-import { ExtensionPoint, MenuItem, ExtensionPoints } from '@hmi/reusable-web-ifc';
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+import { ExtensionPoint, MenuItem, ExtensionPoints } from "@hmi/reusable-web-ifc";
 
 export const SIDEBAR_EXTENSION_POINT: ExtensionPoint<MenuItem> = {
-  id: ExtensionPoints.SIDEBAR,
+    id: ExtensionPoints.SIDEBAR,
 
-  name: 'Sidebar',
+    name: "Sidebar",
 };

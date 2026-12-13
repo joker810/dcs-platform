@@ -5,6 +5,8 @@
   "generators": {},
   "sourceRoot": "apps/hmi.application.server/src",
   "prefix": "app",
+  "tags": ["type:app", "scope:shell"],
+
   "targets": {
     "build": {
       "executor": "@angular-architects/native-federation:build",
@@ -103,6 +105,8 @@
       "readyWhen": {
         "signal": true
       }
-    }
+    },
+    
+    "stylelint": {}
   }
 }

@@ -1,6 +1,15 @@
-import { Injectable, signal } from '@angular/core';
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+import { Injectable, signal } from "@angular/core";
 
+/**
+ *
+ */
 @Injectable({
-  providedIn: 'root',
+    providedIn: "root",
 })
-export class ServiceRegistry {}
+export class ServiceRegistry
+{}

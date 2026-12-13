@@ -1,7 +1,12 @@
+<!--
+    * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+    *
+    * DCS
+-->
 <nav>
-  @for (item of menuItems(); track item.id) {
+    @for (item of menuItems(); track item.id) {
     <a [routerLink]="item.route">
-      {{ item.text }}
+        {{ item.text }}
     </a>
-  }
+    }
 </nav>

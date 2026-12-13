@@ -5,6 +5,7 @@
   "generators": {},
   "sourceRoot": "apps/plugin.engineering.remote/src",
   "prefix": "app",
+  "tags": ["type:app", "scope:engineering"],
   "targets": {
     "build": {
       "dependsOn": ["^build"],

@@ -1,97 +1,162 @@
-import { Injectable, signal } from '@angular/core';
-import { PluginDescriptor, PluginRuntime, PluginState } from '@hmi/reusable-web-ifc';
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+import { Injectable, signal } from "@angular/core";
+import { PluginDescriptor, PluginRuntime, PluginState } from "@hmi/reusable-web-ifc";
 
+/**
+ *
+ */
 @Injectable({
-  providedIn: 'root',
+    providedIn: "root",
 })
-export class PluginRegistry {
-  private readonly plugins = signal(new Map<string, PluginRuntime>());
+export class PluginRegistry
+{
+    private readonly plugins = signal(new Map<string, PluginRuntime>());
 
-  // pluginsSignal = this.plugins.asReadonly();
+    // pluginsSignal = this.plugins.asReadonly();
 
-  register(runtime: PluginRuntime): void {
-    this.plugins.update((map) => {
-      const copy = new Map(map);
+    /**
+     *
+     * @param runtime
+     */
+    register(runtime: PluginRuntime): void
+    {
+        this.plugins.update((map) =>
+        {
+            const copy = new Map(map);
 
-      copy.set(runtime.descriptor.manifest.id, runtime);
+            copy.set(runtime.descriptor.manifest.id, runtime);
 
-      return copy;
-    });
-  }
+            return copy;
+        });
+    }
 
-  remove(id: string): void {
-    this.plugins.update((map) => {
-      const copy = new Map(map);
+    /**
+     *
+     * @param id
+     */
+    remove(id: string): void
+    {
+        this.plugins.update((map) =>
+        {
+            const copy = new Map(map);
 
-      copy.delete(id);
+            copy.delete(id);
 
-      return copy;
-    });
-  }
+            return copy;
+        });
+    }
 
-  get(id: string): PluginRuntime | undefined {
-    return this.plugins().get(id);
-  }
+    /**
+     *
+     * @param id
+     */
+    get(id: string): PluginRuntime | undefined
+    {
+        return this.plugins().get(id);
+    }
 
-  getActive(): PluginRuntime[] {
-    return [...this.plugins().values()].filter((p) => p.descriptor.state === PluginState.ACTIVE);
-  }
+    /**
+     *
+     */
+    getActive(): PluginRuntime[]
+    {
+        return [...this.plugins().values()].filter((p) => p.descriptor.state === PluginState.ACTIVE);
+    }
 
-  setState(id: string, state: PluginState): void {
-    this.updateDescriptor(id, (descriptor) => ({
-      ...descriptor,
-      state,
-    }));
-  }
+    /**
+     *
+     * @param id
+     * @param state
+     */
+    setState(id: string, state: PluginState): void
+    {
+        this.updateDescriptor(id, (descriptor) => ({
+            ...descriptor,
+            state,
+        }));
+    }
 
-  has(id: string): boolean {
-    return this.plugins().has(id);
-  }
+    /**
+     *
+     * @param id
+     */
+    has(id: string): boolean
+    {
+        return this.plugins().has(id);
+    }
 
-  getAll(): PluginRuntime[] {
-    return [...this.plugins().values()];
-  }
+    /**
+     *
+     */
+    getAll(): PluginRuntime[]
+    {
+        return [...this.plugins().values()];
+    }
 
-  addError(id: string, error: string): void {
-    this.updateDescriptor(id, (descriptor) => ({
-      ...descriptor,
-      errors: [...descriptor.errors, error],
-    }));
-  }
+    /**
+     *
+     * @param id
+     * @param error
+     */
+    addError(id: string, error: string): void
+    {
+        this.updateDescriptor(id, (descriptor) => ({
+            ...descriptor,
+            errors: [...descriptor.errors, error],
+        }));
+    }
 
-  setStartupDuration(id: string, duration: number): void {
-    this.updateDescriptor(id, (descriptor) => ({
-      ...descriptor,
-      startupDuration: duration,
-    }));
-  }
+    /**
+     *
+     * @param id
+     * @param duration
+     */
+    setStartupDuration(id: string, duration: number): void
+    {
+        this.updateDescriptor(id, (descriptor) => ({
+            ...descriptor,
+            startupDuration: duration,
+        }));
+    }
 
-  // unregisterPlugin(id: string): void {
+    // unregisterPlugin(id: string): void {
 
-  //     this.plugins.update(map => {
-  //         const copy = new Map(map);
-  //         copy.delete(id);
-  //         return copy;
-  //     });
+    //     this.plugins.update(map => {
+    //         const copy = new Map(map);
+    //         copy.delete(id);
+    //         return copy;
+    //     });
 
-  // }
+    // }
 
-  updateDescriptor(id: string, updater: (descriptor: PluginDescriptor) => PluginDescriptor): void {
-    this.plugins.update((map) => {
-      const runtime = map.get(id);
+    /**
+     *
+     * @param id
+     * @param updater
+     */
+    updateDescriptor(id: string, updater: (descriptor: PluginDescriptor) => PluginDescriptor): void
+    {
+        this.plugins.update((map) =>
+        {
+            const runtime = map.get(id);
 
-      if (!runtime) {
-        return map;
-      }
+            if (!runtime)
+            {
+                return map;
+            }
 
-      const copy = new Map(map);
-      const updatedRuntime: PluginRuntime = {
-        ...runtime,
-        descriptor: updater(runtime.descriptor),
-      };
+            const copy = new Map(map);
+            const updatedRuntime: PluginRuntime = {
+                ...runtime,
+                descriptor: updater(runtime.descriptor),
+            };
 
-      copy.set(id, updatedRuntime);
-      return copy;
-    });
-  }
+            copy.set(id, updatedRuntime);
+            return copy;
+        });
+    }
 }

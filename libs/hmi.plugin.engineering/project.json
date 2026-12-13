@@ -4,6 +4,8 @@
   "projectType": "library",
   "sourceRoot": "libs/hmi.plugin.engineering/src",
   "prefix": "lib",
+  "tags": ["type:feature", "scope:engineering"],
+
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
@@ -26,6 +28,7 @@
       "options": {
         "tsConfig": "libs/hmi.plugin.engineering/tsconfig.spec.json"
       }
-    }
+    },
+    "stylelint": {}
   }
 }

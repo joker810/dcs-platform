@@ -1,14 +1,23 @@
-import { Component } from '@angular/core';
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+import { Component } from "@angular/core";
 
+/**
+ *
+ */
 @Component({
-  standalone: true,
+    standalone: true,
 
-  selector: 'welcome-page',
+    selector: "welcome-page",
 
-  template: `
+    template: `
     <h2>Welcome Plugin</h2>
 
     <p>This page comes from a plugin.</p>
   `,
 })
-export class WelcomePageComponent {}
+export class WelcomePageComponent
+{}

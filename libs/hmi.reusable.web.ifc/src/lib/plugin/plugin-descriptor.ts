@@ -1,20 +1,26 @@
-import { PluginManifest } from './plugin-manifest';
-import { PluginState } from './plugin-state';
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+import { PluginManifest } from "./plugin-manifest";
+import { PluginState } from "./plugin-state";
 
-export interface PluginDescriptor {
-  manifest: PluginManifest;
+export interface PluginDescriptor
+{
+    manifest: PluginManifest;
 
-  state: PluginState;
+    state: PluginState;
 
-  installedTime: Date;
+    installedTime: Date;
 
-  activationTime?: Date;
+    activationTime?: Date;
 
-  startupDuration?: number;
+    startupDuration?: number;
 
-  dependencies: string[];
+    dependencies: string[];
 
-  errors: string[];
+    errors: string[];
 
-  source: string;
+    source: string;
 }

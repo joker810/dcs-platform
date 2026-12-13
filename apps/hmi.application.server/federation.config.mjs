@@ -1,42 +1,46 @@
-import { withNativeFederation, shareAll } from '@angular-architects/native-federation/config';
+import {
+  withNativeFederation,
+  shareAll,
+} from "@angular-architects/native-federation/config";
 
 export default withNativeFederation({
-  name: 'hmi.application.server',
+  name: "hmi.application.server",
 
   shared: {
     ...shareAll(
       {
         singleton: true,
         strictVersion: true,
-        requiredVersion: 'auto',
-        build: 'package',
+        requiredVersion: "auto",
+        build: "package",
       },
       {
         overrides: {
           // includeSecondaries is an opt-out of ignoreUnusedDeps, so all of
           // @angular/core is shared to prevent mismatches.
-          '@angular/core': {
+          "@angular/core": {
             singleton: true,
             strictVersion: true,
-            requiredVersion: 'auto',
-            build: 'package',
+            requiredVersion: "22.1.4",
+            build: "package",
             includeSecondaries: { keepAll: true },
           },
         },
       },
     ),
+    // Explicitly share local workspace libraries as singletons
+    "@hmi/reusable-web-ifc": {
+      singleton: true,
+      strictVersion: false,
+      requiredVersion: "auto",
+    },
   },
-  sharedMappings: [
-    '@hmi/reusable-web-ifc',
-    '@hmi/reusable-web-imp'
-  ],
 
   skip: [
-    '@logtape/logtape',
-    'rxjs/ajax',
-    'rxjs/fetch',
-    'rxjs/testing',
-    'rxjs/webSocket',
+    "rxjs/ajax",
+    "rxjs/fetch",
+    "rxjs/testing",
+    "rxjs/webSocket",
     // Add further packages you don't need at runtime
   ],
 

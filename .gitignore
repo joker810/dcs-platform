@@ -53,3 +53,14 @@ pnpm-lock.json
 .nx/cache
 .nx/workspace-data
 
+# Dependencies (no leading slash so it ignores nested workspace node_modules too)
+node_modules/
+.pnpm-store/
+
+# Nx & Build outputs
+.nx/
+dist/
+build/
+tmp/
+.angular/
+

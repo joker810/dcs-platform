@@ -22,7 +22,28 @@
     },
     "esbuild": {
       "cache": true
+    },
+    "stylelint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "stylelint \"{projectRoot}/src/**/*.{css,scss}\" --allow-empty-input"
+      },
+      "inputs": [
+        "{projectRoot}/src/**/*.{css,scss}",
+        "{workspaceRoot}/stylelint.config.cjs"
+      ],
+      "cache": true
     }
   },
-  "analytics": false
+  "analytics": false,
+    "plugins": [
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint",
+        "cwd": "workspaceRoot"
+      }
+    }
+  ]
+
 }

@@ -1,15 +1,21 @@
-export enum PluginState {
-  DISCOVERED,
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+export enum PluginState
+{
+    DISCOVERED,
 
-  INSTALLED,
+    INSTALLED,
 
-  RESOLVED,
+    RESOLVED,
 
-  ACTIVE,
+    ACTIVE,
 
-  STOPPED,
+    STOPPED,
 
-  FAILED,
+    FAILED,
 
-  UNINSTALLED,
+    UNINSTALLED,
 }

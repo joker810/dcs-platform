@@ -1,15 +1,20 @@
-import { ExtensionContribution, MenuItem, ExtensionPoints } from '@hmi/reusable-web-ifc';
+/*
+ * Copyright (c) HMI 2026 ALL RIGHTS RESERVED
+ *
+ * DCS
+ */
+import { ExtensionContribution, MenuItem, ExtensionPoints } from "@hmi/reusable-web-ifc";
 
 export const WelcomeSidebarContribution: ExtensionContribution<MenuItem> = {
-  extensionPointId: ExtensionPoints.SIDEBAR,
+    extensionPointId: ExtensionPoints.SIDEBAR,
 
-  contribution: {
-    id: 'welcome',
+    contribution: {
+        id: "welcome",
 
-    text: 'Welcome',
+        text: "Welcome",
 
-    icon: 'home',
+        icon: "home",
 
-    route: '/welcome',
-  },
+        route: "/welcome",
+    },
 };
