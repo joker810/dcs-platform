@@ -1,7 +1,7 @@
 # DcsPlatform
 
 ## Development server
-# nx workspace
+## nx workspace
 To start a local development server, run:
 
 ```bash
@@ -12,29 +12,18 @@ Once the server is running, open your browser and navigate to `http://localhost:
 
 ## Code scaffolding
 
-# Generate angular library with nx (remove --dry-run if output preview looks good to generate actual lib)
+## Generate angular library with nx (remove --dry-run if output preview looks good to generate actual lib)
 
 ```bash
-pnpm nx g @nx/angular:library libs/hmi.plugin.alarms \
-  --name=hmi.plugin.alarms \
-  --importPath=@hmi/plugin-alarms \
-  --buildable \
-  --tags="type:feature,scope:alarms" \
-  --dry-run
+pnpm nx g @nx/angular:library libs/hmi.plugin.alarms --name=hmi.plugin.alarms --importPath=@hmi/plugin-alarms --buildable --tags="type:feature,scope:alarms" --dry-run
 ```
 
-# Generate angular application with nx (remove --dry-run if output preview looks good to generate actual app)
+## Generate angular application with nx (remove --dry-run if output preview looks good to generate actual app)
 
 ```bash
-pnpm nx g @nx/angular:application apps/plugin.alarms.remote \
-  --name=plugin.alarms.remote \
-  --routing \
-  --style=scss \
-  --tags="type:app,scope:alarms" \
-  --bundler=esbuild \
-  --dry-run
+pnpm nx g @nx/angular:application apps/plugin.alarms.remote --name=plugin.alarms.remote --routing --style=scss --tags="type:app,scope:alarms" --bundler=esbuild --dry-run
 ```
-# Initialize native fedration on new host or remote.(Once generated (without --dry-run), convert it into a Native Federation host and remote on its own port (e.g., 4202 or 4200 for host))
+## Initialize native fedration on new host or remote.(Once generated (without --dry-run), convert it into a Native Federation host and remote on its own port (e.g., 4202 or 4200 for host))
 
 ```bash
 pnpm nx g @angular-architects/native-federation:init --project=shell --port=4200 --type=dynamic-host
@@ -44,6 +33,7 @@ pnpm nx g @angular-architects/native-federation:init --project=shell --port=4200
 pnpm nx g @angular-architects/native-federation:init --project=plugin.alarms.remote --port=4202 --type=remote
 ```
 
+## Generating
 nx CLI includes powerful code scaffolding tools. To generate a new component, run:
 
 ```bash
