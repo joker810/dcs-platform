@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Required so Nx can compare against main
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 25
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      # Sets NX_BASE and NX_HEAD automatically for PRs and pushes
+      - uses: nrwl/nx-set-shas@v4
+
+      - name: Lint, Stylelint & Build Affected Projects
+        run: pnpm nx affected -t lint stylelint build --parallel=3

@@ -10,11 +10,14 @@
     "test": "nx test",
     "start": "nx run-many -t serve --projects=hmi.application.server,plugin.engineering.remote",
     "build:all": "nx run-many -t build",
+    "affected:build": "nx affected -t build",
     "graph": "nx graph",
+    "graph:affected": "nx graph --affected",
     "lint": "nx run-many -t lint stylelint",
     "lint:fix": "nx run-many -t lint stylelint --args=\"--fix\"",
     "lint:style:fix": "nx run-many -t stylelint --args=\"--fix\"",
-    "lint:affected": "nx affected -t lint stylelint"
+    "lint:affected": "nx affected -t lint stylelint",
+    "affected:check": "nx affected -t lint stylelint build"
   },
   "dependencies": {
     "@angular-architects/native-federation": "catalog:",
